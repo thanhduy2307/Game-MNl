@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Social Evolution - Cuộc Tiến Hóa Xã Hội</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Montserrat:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Main Style CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Main Wrapper with dynamic shake/red-tint when in crisis -->
+    <div id="game-container" class="game-wrapper">
+        
+        <!-- TOP HUD: Global Info -->
+        <header class="hud-header glass">
+            <div class="brand-section">
+                <h1 class="logo-text">THE SOCIAL EVOLUTION</h1>
+                <span class="sub-logo">Biện Chứng Pháp LLSX & QHSX</span>
+            </div>
+            
+            <div class="resource-container">
+                <div class="resource-card points-card glass">
+                    <span class="card-label">CỦA CẢI TÍCH LŨY</span>
+                    <div class="points-val-container">
+                        <span id="points-display" class="points-val">0</span>
+                        <span class="points-unit">đđ</span>
+                    </div>
+                    <span id="income-display" class="income-val">+0/s</span>
+                </div>
+                
+                <div class="resource-card era-card glass">
+                    <span class="card-label">THỜI KỲ HIỆN TẠI</span>
+                    <span id="era-name" class="era-val">Thiết Kế & Truyền Thông (Dream vs Survival)</span>
+                    <div class="era-progress-bar">
+                        <div id="era-progress-fill" class="era-progress-fill" style="width: 33%"></div>
+                    </div>
+                </div>
+
+                <div class="resource-card instability-card glass">
+                    <span class="card-label">BẤT ỔN XÃ HỘI</span>
+                    <div class="instability-bar-container">
+                        <div id="instability-fill" class="instability-fill" style="width: 0%"></div>
+                        <span id="instability-text" class="instability-text">0%</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- MAIN LAYOUT -->
+        <main class="main-layout">
+            
+            <!-- LEFT PANEL: Dialectical Spring & Society Canvas -->
+            <section class="left-panel glass">
+                <div class="panel-header">
+                    <h2>MÔ PHỎNG BIỆN CHỨNG DỰ ÁN</h2>
+                    <span id="system-status" class="status-badge status-harmony">HỆ THỐNG PHÙ HỢP</span>
+                </div>
+                
+                <div class="simulation-area">
+                    <!-- Society Canvas Visualizer (SVG-based animations) -->
+                    <div class="society-canvas">
+                        <svg id="society-svg" viewBox="0 0 400 200" class="full-svg">
+                            <!-- Background Gradients -->
+                            <defs>
+                                <linearGradient id="sky-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                    <stop offset="0%" stop-color="hsl(220, 30%, 15%)" />
+                                    <stop offset="100%" stop-color="hsl(220, 25%, 8%)" />
+                                </linearGradient>
+                                <linearGradient id="ground-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                    <stop offset="0%" stop-color="hsl(220, 15%, 15%)" />
+                                    <stop offset="100%" stop-color="hsl(220, 10%, 10%)" />
+                                </linearGradient>
+                                <filter id="glow-blue" x="-20%" y="-20%" width="140%" height="140%">
+                                    <drop-shadow dx="0" dy="0" stdDeviation="6" flood-color="hsl(190, 100%, 50%)" flood-opacity="0.8"/>
+                                </filter>
+                                <filter id="glow-purple" x="-20%" y="-20%" width="140%" height="140%">
+                                    <drop-shadow dx="0" dy="0" stdDeviation="6" flood-color="hsl(280, 100%, 65%)" flood-opacity="0.8"/>
+                                </filter>
+                                <filter id="glow-red" x="-20%" y="-20%" width="140%" height="140%">
+                                    <drop-shadow dx="0" dy="0" stdDeviation="8" flood-color="hsl(0, 100%, 60%)" flood-opacity="0.8"/>
+                                </filter>
+                            </defs>
+                            
+                            <!-- Base background -->
+                            <rect width="400" height="200" fill="url(#sky-grad)" rx="8" />
+                            <rect y="140" width="400" height="60" fill="url(#ground-grad)" />
+                            <line x1="0" y1="140" x2="400" y2="140" stroke="hsl(220, 30%, 25%)" stroke-width="2" />
+                            
+                            <!-- Dynamic Historical Element Container -->
+                            <g id="era-graphics">
+                                <!-- Elements will be injected here via JavaScript based on Era -->
+                            </g>
+                        </svg>
+                    </div>
+
+                    <!-- Dialectical Spring Visualizer -->
+                    <div class="spring-visualizer-box">
+                        <div class="diagram-title">SƠ ĐỒ SỨC CĂNG BIỆN CHỨNG (LLSX vs QHSX)</div>
+                        <div class="spring-canvas-container">
+                            <svg id="spring-svg" viewBox="0 0 500 120" class="full-svg">
+                                <!-- Dialectical connection line (spring path) -->
+                                <path id="spring-path" d="M 120 60 Q 150 30 180 60 T 240 60 T 300 60 T 360 60" fill="none" stroke="hsl(140, 80%, 45%)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+                                
+                                <!-- LLSX Sphere (Left) -->
+                                <g id="node-llsx" transform="translate(100, 60)">
+                                    <circle r="30" fill="hsl(190, 100%, 50%)" filter="url(#glow-blue)" />
+                                    <text y="5" font-family="'Montserrat', sans-serif" font-weight="800" font-size="12" fill="#fff" text-anchor="middle">LLSX</text>
+                                    <text id="llsx-node-lvl" y="45" font-family="'Inter', sans-serif" font-weight="700" font-size="12" fill="hsl(190, 100%, 75%)" text-anchor="middle">Level 1</text>
+                                </g>
+
+                                <!-- QHSX Sphere (Right) -->
+                                <g id="node-qhsx" transform="translate(400, 60)">
+                                    <circle r="30" fill="hsl(280, 100%, 65%)" filter="url(#glow-purple)" />
+                                    <text y="5" font-family="'Montserrat', sans-serif" font-weight="800" font-size="12" fill="#fff" text-anchor="middle">QHSX</text>
+                                    <text id="qhsx-node-lvl" y="45" font-family="'Inter', sans-serif" font-weight="700" font-size="12" fill="hsl(280, 100%, 75%)" text-anchor="middle">Level 1</text>
+                                </g>
+                            </svg>
+                        </div>
+                        <div class="conflict-readout glass">
+                            <div class="readout-item">
+                                <span class="readout-label">Cấp độ LLSX:</span>
+                                <span id="val-llsx-lvl" class="readout-val color-blue">1</span>
+                            </div>
+                            <div class="readout-divider"></div>
+                            <div class="readout-item">
+                                <span class="readout-label">Chỉ số Mâu thuẫn (LLSX - QHSX):</span>
+                                <span id="val-conflict" class="readout-val color-green">0</span>
+                            </div>
+                            <div class="readout-divider"></div>
+                            <div class="readout-item">
+                                <span class="readout-label">Cấp độ QHSX:</span>
+                                <span id="val-qhsx-lvl" class="readout-val color-purple">1</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- RIGHT PANEL: Control Board & Upgrades -->
+            <section class="right-panel glass">
+                <!-- Navigation Tabs -->
+                <nav class="tab-navigation">
+                    <button id="tab-btn-llsx" class="tab-btn active" onclick="switchTab('llsx')">
+                        <span class="icon">⚡</span> Lực Lượng Sản Xuất
+                    </button>
+                    <button id="tab-btn-qhsx" class="tab-btn" onclick="switchTab('qhsx')">
+                        <span class="icon">⚜️</span> Quan Hệ Sản Xuất
+                    </button>
+                    <button id="tab-btn-history" class="tab-btn" onclick="switchTab('history')">
+                        <span class="icon">📚</span> Tóm Tắt Triết Học
+                    </button>
+                </nav>
+
+                <!-- TAB CONTENT: LLSX -->
+                <div id="tab-llsx" class="tab-content active">
+                    <!-- Main Rhythm Dancing area (Audition style) -->
+                    <div class="work-section glass">
+                        <div class="rhythm-audition-container">
+                            <!-- Ratings overlay (PERFECT, GREAT, COOL, MISS) -->
+                            <div id="rhythm-rating-display" class="rhythm-rating-display hidden">PERFECT!</div>
+                            
+                            <!-- Arrow sequence board -->
+                            <div class="arrow-sequence-wrapper">
+                                <span class="dance-label">NHẬP PHÍM THEO DÃY MŨI TÊN:</span>
+                                <div id="arrow-sequence-container" class="arrow-sequence-container">
+                                    <!-- Arrows will be injected here dynamically -->
+                                </div>
+                            </div>
+                            
+                            <!-- Audition Beat Timeline Bar -->
+                            <div class="rhythm-beat-bar-container">
+                                <div class="beat-bar-header">
+                                    <span class="beat-title">NHỊP ĐỘ LAO ĐỘNG (CĂN SPACE TẠI ĐIỂM PERFECT!)</span>
+                                    <span id="rhythm-combo-display" class="rhythm-combo-display hidden">COMBO x0</span>
+                                </div>
+                                <div class="audition-beat-bar">
+                                    <!-- Visual zones -->
+                                    <div class="beat-zone beat-zone-cool"></div>
+                                    <div class="beat-zone beat-zone-great"></div>
+                                    <div class="beat-zone beat-zone-perfect"></div>
+                                    <!-- Moving sliding pointer indicator -->
+                                    <div id="rhythm-pointer" class="beat-pointer"></div>
+                                </div>
+                            </div>
+                            
+                            <!-- Control prompts -->
+                            <div class="rhythm-keys-prompt">
+                                <span class="prompt-text">Sử dụng các phím <strong>Mũi tên (&larr; &uarr; &darr; &rarr;)</strong> & phím <strong>Space</strong></span>
+                                <span id="click-value-text" class="work-subtext">+0 đđ / chu kỳ</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Frozen Stuck Overlay -->
+                        <div id="work-frozen-overlay" class="frozen-overlay hidden">
+                            <span class="freeze-icon">🚨</span>
+                            <span class="freeze-title">QUAN HỆ SẢN XUẤT LỖI THỜI!</span>
+                            <span class="freeze-desc">Sản xuất bị ngưng trệ do mâu thuẫn xã hội gay gắt (Mâu thuẫn > 1). Hãy chuyển sang tab QHSX để thực hiện Cải Cách / Cách mạng giải phóng sức lao động!</span>
+                        </div>
+                    </div>
+
+                    <!-- LLSX Upgrades List -->
+                    <div class="upgrades-section">
+                        <h3>NÂNG CẤP LỰC LƯỢNG SẢN XUẤT</h3>
+                        <div class="upgrades-container scrollbar">
+                            <!-- Upgrade Item 1: Tools -->
+                            <div class="upgrade-card glass" id="upg-tools">
+                                <div class="upgrade-info">
+                                    <span class="upgrade-emoji" id="upg-tools-emoji">🔨</span>
+                                    <div class="upgrade-meta">
+                                        <span class="upgrade-name" id="upg-tools-name">Công cụ thô sơ</span>
+                                        <span class="upgrade-effect" id="upg-tools-effect">Tăng sản lượng click và tự động</span>
+                                    </div>
+                                </div>
+                                <button class="btn-upgrade" id="btn-upg-tools" onclick="buyUpgrade('tools')">
+                                    <span class="upg-cost"><span id="upg-tools-cost">10</span> đđ</span>
+                                    <span class="upg-lvl-badge">Lvl <span id="upg-tools-lvl">1</span></span>
+                                </button>
+                            </div>
+
+                            <!-- Upgrade Item 2: Labor Force (Human) -->
+                            <div class="upgrade-card glass" id="upg-human">
+                                <div class="upgrade-info">
+                                    <span class="upgrade-emoji" id="upg-human-emoji">👨‍🌾</span>
+                                    <div class="upgrade-meta">
+                                        <span class="upgrade-name" id="upg-human-name">Sức lao động thô sơ</span>
+                                        <span class="upgrade-effect" id="upg-human-effect">Tăng sản lượng tự động</span>
+                                    </div>
+                                </div>
+                                <button class="btn-upgrade" id="btn-upg-human" onclick="buyUpgrade('human')">
+                                    <span class="upg-cost"><span id="upg-human-cost">25</span> đđ</span>
+                                    <span class="upg-lvl-badge">Lvl <span id="upg-human-lvl">0</span></span>
+                                </button>
+                            </div>
+
+                            <!-- Upgrade Item 3: Subjects of labor (Resources) -->
+                            <div class="upgrade-card glass" id="upg-resource">
+                                <div class="upgrade-info">
+                                    <span class="upgrade-emoji" id="upg-resource-emoji">🪵</span>
+                                    <div class="upgrade-meta">
+                                        <span class="upgrade-name" id="upg-resource-name">Nguyên liệu thô</span>
+                                        <span class="upgrade-effect" id="upg-resource-effect">Tăng hệ số nhân LLSX</span>
+                                    </div>
+                                </div>
+                                <button class="btn-upgrade" id="btn-upg-resource" onclick="buyUpgrade('resource')">
+                                    <span class="upg-cost"><span id="upg-resource-cost">100</span> đđ</span>
+                                    <span class="upg-lvl-badge">Lvl <span id="upg-resource-lvl">0</span></span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB CONTENT: QHSX -->
+                <div id="tab-qhsx" class="tab-content">
+                    <div class="qhsx-panel scrollbar">
+                        <div class="qhsx-status-box glass">
+                            <h3>CẤU TRÚC QUAN HỆ SẢN XUẤT HIỆN TẠI</h3>
+                            <div class="qhsx-pillars">
+                                <div class="pillar-card glass">
+                                    <span class="pillar-label">Sở hữu TLSX</span>
+                                    <span id="qhsx-pillar-ownership" class="pillar-val">Thiết bị vẽ của công ty (Bản quyền độc quyền doanh nghiệp)</span>
+                                </div>
+                                <div class="pillar-card glass">
+                                    <span class="pillar-label">Tổ chức Quản lý</span>
+                                    <span id="qhsx-pillar-management" class="pillar-val">Sếp duyệt ý tưởng độc đoán, áp đặt, sửa thiết kế 100 lần</span>
+                                </div>
+                                <div class="pillar-card glass">
+                                    <span class="pillar-label">Phân phối sản phẩm</span>
+                                    <span id="qhsx-pillar-distribution" class="pillar-val">Trợ cấp CTV/Intern bèo bọt, quỵt tên Portfolio</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="reform-section glass">
+                            <h3>GIẢI QUYẾT MÂU THUẪN BIỆN CHỨNG</h3>
+                            <p class="reform-desc">Khi Lực lượng sản xuất tiến lên trình độ cao mới, Quan hệ sản xuất cũ sẽ trở thành xiềng xích trói buộc nó. Hãy tiến hành cải cách/cách mạng để thiết lập QHSX mới phù hợp hơn.</p>
+                            
+                            <button id="reform-btn" class="reform-btn-locked" onclick="openReformModal()">
+                                <span class="reform-btn-icon">✊</span>
+                                <span class="reform-btn-text">TIẾN HÀNH CẢI CÁCH</span>
+                            </button>
+                            <span id="reform-btn-warning" class="reform-warning">Hệ thống đang hài hòa, chưa cần cải cách (Mâu thuẫn &le; 2)</span>
+                        </div>
+
+                        <!-- Mini Educational Box -->
+                        <div class="edu-tips glass">
+                            <span class="tips-icon">💡</span>
+                            <div class="tips-body">
+                                <h4>Quy luật Khách quan:</h4>
+                                <p>"Lực lượng sản xuất quyết định Quan hệ sản xuất. Nhưng Quan hệ sản xuất có tính độc lập tương đối và tác động trở lại mạnh mẽ: nếu phù hợp sẽ thúc đẩy, nếu lỗi thời sẽ kìm hãm Lực lượng sản xuất."</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB CONTENT: History Summary -->
+                <div id="tab-history" class="tab-content">
+                    <div class="history-panel scrollbar">
+                        <h3>TIẾN TRÌNH LỊCH SỬ XÃ HỘI</h3>
+                        <p class="history-intro">Tổng hợp các bài học lịch sử thông qua các màn chơi bạn đã vượt qua.</p>
+                        
+                        <div class="history-timeline">
+                            <!-- Timeline 1 -->
+                            <div class="timeline-item locked" id="time-era-1">
+                                <div class="timeline-marker"></div>
+                                <div class="timeline-content glass">
+                                    <h4>MÀN 1: THIẾT KẾ & TRUYỀN THÔNG (Dream vs Survival)</h4>
+                                    <p class="timeline-text">Vật lộn với sếp độc đoán áp đặt gu thẩm mỹ cá nhân, bị bóc lột Portfolio tác giả dưới mác "học hỏi" và đối diện nghịch cảnh "không sống nổi với nghề" vì trợ cấp CTV rẻ mạt.</p>
+                                    <span class="badge badge-locked" id="badge-era-1">ĐANG KHÓA</span>
+                                </div>
+                            </div>
+
+                            <!-- Timeline 2 -->
+                            <div class="timeline-item locked" id="time-era-2">
+                                <div class="timeline-marker"></div>
+                                <div class="timeline-content glass">
+                                    <h4>MÀN 2: GIẢNG ĐƯỜNG & BẪY CƠ M ÁO (Giáo Dục & Ngôn Ngữ)</h4>
+                                    <p class="timeline-text">Đối mặt với bộ máy hành chính trường học xơ cứng, hàng núi sổ sách đè bẹp sự sáng tạo trong bài giảng, và cơ chế lương thâm niên cào bằng buộc nhà giáo trẻ tâm huyết bỏ nghề.</p>
+                                    <span class="badge badge-locked" id="badge-era-2">ĐANG KHÓA</span>
+                                </div>
+                            </div>
+
+                            <!-- Timeline 3 -->
+                            <div class="timeline-item locked" id="time-era-3">
+                                <div class="timeline-marker"></div>
+                                <div class="timeline-content glass">
+                                    <h4>MÀN 3: CÔNG NGHỆ VÌ CỘNG ĐỒNG (Lập Trình Viên Phi Lợi Nhuận)</h4>
+                                    <p class="timeline-text">Khát vọng xây dựng AI cứu người nghèo bị các quỹ đầu tư ép thương mại hóa ích kỷ, đối đầu Big Tech độc quyền dữ liệu và áp lực sa thải hàng loạt lập trình viên do tự động hóa.</p>
+                                    <span class="badge badge-locked" id="badge-era-3">ĐANG KHÓA</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- DIALOG OVERLAYS -->
+
+    <!-- Pop-up 1: Philosophy Quiz (Reform Modal) -->
+    <div id="quiz-modal" class="modal-overlay hidden">
+        <div class="modal-content quiz-card glass">
+            <header class="modal-header">
+                <span class="crisis-badge">🚨 KHỦNG HOẢNG BIỆN CHỨNG ĐANG DIỄN RA!</span>
+                <h2 id="quiz-crisis-title">Khủng Hoảng Cơ Cấu Quản Trị Dự Án</h2>
+            </header>
+            <div class="modal-body">
+                <p id="quiz-crisis-desc" class="crisis-narrative">
+                    Kỹ năng và công cụ của bạn đã nâng cấp vượt bậc nhưng cơ chế quản lý và phân phối lỗi thời đang bóp nghẹt động lực lao động, đe dọa làm đổ vỡ dự án!
+                </p>
+                <div class="quiz-question-box">
+                    <h3 id="quiz-question">Câu hỏi: Để giải quyết khủng hoảng bãi công và khôi phục sản xuất, bạn cần áp dụng quy luật biện chứng nào dưới đây?</h3>
+                    <div id="quiz-options" class="quiz-options-list">
+                        <!-- Options will be injected via Javascript -->
+                    </div>
+                </div>
+            </div>
+            <footer class="modal-footer">
+                <div class="instability-warning">
+                    <span>Cảnh báo bất ổn xã hội hiện tại: <strong id="modal-instability-val" class="color-red">0%</strong></span>
+                    <p class="warning-sub">Trả lời sai quá 3 lần liên tiếp, bạo động nổ ra và bạn sẽ THUA CUỘC!</p>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Pop-up 2: Game Over Screen -->
+    <div id="gameover-modal" class="modal-overlay hidden">
+        <div class="modal-content gameover-card glass">
+            <div class="death-icon">✊💥💀</div>
+            <h2>DỰ ÁN ĐỔ VỠ & BỊ SA THẢI!</h2>
+            <h3 class="gameover-subtitle">Hệ thống quản trị nhân sự sụp đổ hoàn toàn</h3>
+            <p class="gameover-desc">
+                Do trả lời sai câu hỏi Triết học 3 lần liên tiếp, bạn đã phớt lờ quy luật biện chứng khách quan. Sự mâu thuẫn gay gắt giữa Lực lượng sản xuất mới (kỹ năng, sáng tạo của bạn) và Quan hệ sản xuất lỗi thời (quy chế xơ cứng, bóc lột của sếp) đã dẫn tới khủng hoảng nhân sự trầm trọng, khiến bạn bị sa thải và dự án thất bại thảm hại!
+            </p>
+            <blockquote class="philosophical-quote">
+                "Không ai có thể chống lại các quy luật khách quan của lịch sử mà không phải trả giá bằng sự sụp đổ."
+            </blockquote>
+            <button class="restart-btn" onclick="restartGame()">THỬ LẠI DƯỚI ÁNH SÁNG TRIẾT HỌC</button>
+        </div>
+    </div>
+
+    <!-- Pop-up 3: Victory Screen -->
+    <div id="victory-modal" class="modal-overlay hidden">
+        <div class="modal-content victory-card glass">
+            <div class="celebration-zone">
+                <div class="fireworks-container">
+                    <!-- Fireworks will be animated via SVG/CSS -->
+                    <div class="firework"></div>
+                    <div class="firework"></div>
+                    <div class="firework"></div>
+                </div>
+                <span class="victory-crown">👑</span>
+            </div>
+            <h2>BẢNG VINH DANH BIỆN CHỨNG</h2>
+            <h3>BẬC THẦY QUẢN TRỊ SỰ NGHIỆP</h3>
+            <p class="victory-desc">
+                Chúc mừng! Bạn đã xuất sắc vượt qua 3 chặng đường sự nghiệp đầy sóng gió: từ đam mê Thiết kế & Truyền thông, vượt bẫy cơm áo học đường trong ngành Giáo dục & Ngôn ngữ, và vươn tới Lập trình AI phi lợi nhuận cứu giúp cộng đồng xã hội.
+            </p>
+            <div class="victory-certificate glass">
+                <h4>CHỨNG NHẬN SỰ NGHIỆP XUẤT SẮC</h4>
+                <p>Người chơi đã vận dụng xuất sắc quy luật khách quan <strong>"Quan hệ sản xuất phù hợp với trình độ phát triển của Lực lượng sản xuất"</strong>, hóa giải mâu thuẫn để kiến tạo môi trường làm việc lý tưởng và phát triển sự nghiệp vượt bậc.</p>
+                <div class="cert-footer">
+                    <span class="cert-stamp">ĐÃ DUYỆT ✔️</span>
+                    <span class="cert-date">Startup AI & Kinh tế Tri thức</span>
+                </div>
+            </div>
+            <button class="restart-btn victory-btn" onclick="restartGame()">BẮT ĐẦU CUỘC HÀNH TRÌNH MỚI</button>
+        </div>
+    </div>
+
+    <!-- Main Game script module -->
+    <script src="game.js"></script>
+</body>
+</html>
